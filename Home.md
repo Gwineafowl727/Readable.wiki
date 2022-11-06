@@ -6,6 +6,6 @@ But wait! [How are you supposed to react this quickly, let alone physically keep
 
 The ability to process the position and timing of each circle falls under the skillset of “reading.” But as players have pushed the fundamental skillsets to insane levels, the ability to consistently process many objects at once sets good players apart from the top. This is best illustrated by the in-game mod, "EZ," which nerfs the required reaction time in exchange for larger circle size and forcing the player to read high object “density.”
 
-https://user-images.githubusercontent.com/98660733/200197735-e755f745-7048-4771-a353-3aa3d9692324.mp4
+![NoMod vs. EZ](https://user-images.githubusercontent.com/98660733/200202032-7540470c-ab62-45af-84c2-dd34616a87d6.mp4)
 
 Hence, EZ is regarded as a highly effective way of training reading, but it is really overwhelming to get started and progress further into this skillset. That’s why I’m building osu!density with the end goal of making practicing reading as straightforward as possible.
