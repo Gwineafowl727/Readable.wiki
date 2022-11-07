@@ -1,0 +1,9 @@
+### `get_adjusted_density(map, path_to_map, ms)`
+Returns 2-dimensional array with the following details:
+* timestamp for each hit object (excluding spinners), in milliseconds since the song's start
+* total adjusted density on the screen at the timestamp of the present hit object, including the hit object's own density.
+
+### `get_adjusted_hitobject(line, coordinate_array, d)`
+Returns the density value of a single hit object, which is the product of `distance_multiplier`, `angle_multiplier`, and `length_multiplier`. These values are returned from the following functions:
+* `get_distance_multiplier`: Finds [Euclidean distance](https://en.wikipedia.org/wiki/Euclidean_distance) between the present and previous hitobjects, then enters it into [this formula](https://www.desmos.com/calculator/smxmzvasad).
+* `get_angle_multiplier`: Finds the [angle between the two vectors](https://www.geeksforgeeks.org/how-to-find-the-angle-between-two-vectors/) formed by the present hit object and two previous hit objects in respective order, then enters it into [this formula](https://www.desmos.com/calculator/827fzoofho).
