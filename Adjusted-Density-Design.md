@@ -5,11 +5,13 @@ The universal function of adjusted density. Returns a 2-dimensional array with t
 
 Defined variables and arrays:
 
-* `timestamp_array`: timestamps for each hit object.
+* `timestamp_array`: contains the `timestamp` for each hit object.
 
-* `coordinate_array`: 2-sized arrays containing the x and y osu!pixel coordinates for each hit object. If the hit object is a slider, the coordinate represents the end point.
+* `coordinate_array`: contains the coordinates for each hit object, represented by 2-sized arrays containing the x and y osu!pixel coordinates. If the hit object is a slider, the coordinate archived in here represents the end point.
 
-* `angle_array`: `angle` for each hit object.
+* `angle_array`: contains the `angle` for each hit object.
+
+* `density_array`: contains the `density` for each hit object.
 
 * `line`: the contents of the line being read during each loop.
 
