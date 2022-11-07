@@ -13,7 +13,7 @@ Defined variables and arrays:
 
 * `line`: the contents of the line being read during each loop.
 
-* `p`: utilized to index from those arrays. `p` represents the present hit object, `p - 1` represents the previous, and so on. `p` equals -1 on the first loop.
+* `p`: utilized to index from those arrays. `p` represents the previous hit object, `p - 1` represents the 2nd previous, and so on. `p` starts as -1 and increments up by 1 for each loop.
 
 Function steps:
 1. Scrolls down the `.osu` file, stopping once `line.startswith('[HitObjects]')` is true.
