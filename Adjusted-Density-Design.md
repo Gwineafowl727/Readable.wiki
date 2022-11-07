@@ -4,6 +4,8 @@ Returns 2-dimensional array with the following details:
 * total adjusted density on the screen at the timestamp of the present hit object, including the hit object's own density.
 To assist `get_adjusted_hitobject`, it keeps track of the arrays, `timestamp_array`, `coordinate_array`, `angle_array`, and `density_per_hitobject`, all of which correspond to each hit object in order.
 
+Since `line` is not an integer, the variable `d` is used to index from those arrays. `d` represents the present hit object, `d - 1` represents the previous, and so on.
+
 ### `get_adjusted_hitobject(line, coordinate_array, d)`
 Returns the density value of a single hit object, which is the product of `distance_multiplier`, `angle_multiplier`, and `length_multiplier`. These values are returned from the next 3 functions on this page.
 
