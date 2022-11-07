@@ -17,13 +17,8 @@ Defined variables and arrays:
 
 Function steps:
 1. Scrolls down the `.osu` file, stopping once `line.startswith('[HitObjects]')` is true.
-2. Starts loop that continues until every `line` has been read:
-
-*  `p += 1`
-
-* `line_stats = line.split(',')`
-
-
+2. Starts loop that continues until every `line` has been read.
+3. Return a row stack `timestamp_array` and `density_per_timestamp`.
 
 ### `get_angle(point1, point2)`
 Returns the [angle between the two vectors](https://www.geeksforgeeks.org/how-to-find-the-angle-between-two-vectors/) formed by the present hit object and two previous hit objects in respective order.
