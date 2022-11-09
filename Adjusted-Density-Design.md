@@ -30,7 +30,7 @@ Returns the following:
 
 * `ts`, which is the timestamp of the present hit object.
 
-* `coordinate`, which is the 2D array with the x and y coordinates of the present hit object. If the hit object is a slider, this will represent the end point, not the beginning.
+* `coordinate`, which is the 2D array with the x and y coordinates of the present hit object. If the hit object is a slider, this function will return the end point, but for the multiplier functions, it will give the beginning point.
 
 * `angle`, which is the second raw value returned from `get_angle_multiplier`.
 
