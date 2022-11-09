@@ -26,7 +26,15 @@ Function steps:
 Returns the [angle between the two vectors](https://www.geeksforgeeks.org/how-to-find-the-angle-between-two-vectors/) formed by the present hit object and two previous hit objects in respective order.
 
 ### `get_adjusted_hitobject(line, coordinate_array, p)`
-Returns the density value of a single hit object, which is the product of `distance_multiplier`, `angle_multiplier`, and `length_multiplier`. These values are returned from the next 3 functions on this page.
+Returns the following:
+
+* `ts`, which is the timestamp of the present hit object.
+
+* `coordinate`, which is the 2D array with the x and y coordinates of the present hit object. If the hit object is a slider, this will represent the end point, not the beginning.
+
+* `angle`, which is the second raw value returned from `get_angle_multiplier`.
+
+* `density`, which is the product of `distance_multiplier`, `angle_multiplier`, and `length_multiplier`. These values are returned from the next 3 functions on this page.
 
 # Multiplier functions
 ### `get_distance_multiplier`
