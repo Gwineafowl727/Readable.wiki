@@ -23,7 +23,9 @@ Function steps:
 3. Return a row stack `timestamp_array` and `density_per_timestamp`.
 
 ### `get_angle(point1, point2)`
-Returns the [angle between the two vectors](https://www.geeksforgeeks.org/how-to-find-the-angle-between-two-vectors/) formed by the present hit object and two previous hit objects in respective order. If the present hit object is underneath the previous, an angle of zero is returned.
+Returns the [angle between the two vectors](https://www.geeksforgeeks.org/how-to-find-the-angle-between-two-vectors/) formed by the present hit object and two previous hit objects in respective order, or returns `0` under any of the following conditions:
+* The two previous hit objects are not within the `ms` of the present hit object.
+* The present hit object is underneath the previous in a stack.
 
 ### `get_adjusted_hitobject(line, coordinate_array, p)`
 Returns the following:
