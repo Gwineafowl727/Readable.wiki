@@ -5,13 +5,13 @@ The universal function of adjusted density. Returns a 2-dimensional array with t
 
 Defined variables and arrays:
 
-* `timestamp_array`: contains the `timestamp` for each hit object.
+* `timestamps`: contains the `timestamp` for each hit object.
 
-* `coordinate_array`: contains the coordinates for each hit object, represented by 2-sized arrays containing the x and y osu!pixel coordinates. If the hit object is a slider, the coordinate archived in here represents the end point.
+* `coordinates`: contains the coordinates for each hit object, represented by 2-sized arrays containing the x and y osu!pixel coordinates. If the hit object is a slider, the coordinate archived in here represents the end point.
 
-* `angle_array`: contains the `angle` for each hit object.
+* `angles`: contains the `angle` for each hit object.
 
-* `density_array`: contains the `density` for each hit object.
+* `densities`: contains the `density` for each hit object.
 
 * `line`: the contents of the line being read during each loop.
 
@@ -19,20 +19,16 @@ Defined variables and arrays:
 
 Function steps:
 1. Scrolls down the `.osu` file, stopping once `line.startswith('[HitObjects]')` is true.
-2. Starts loop that continues until every `line` has been read.
-3. Return a row stack `timestamp_array` and `density_per_timestamp`.
-
-### `get_angle(point1, point2)`
-Returns the [angle between the two vectors](https://www.geeksforgeeks.org/how-to-find-the-angle-between-two-vectors/) formed by the present hit object and two previous hit objects in respective order and uses the [orientation](https://www.geeksforgeeks.org/orientation-3-ordered-points/) to determine if the cursor is turning at a positive or negative angle, or returns `0` under any of the following conditions:
-* The two previous hit objects are not within the `ms` of the present hit object.
-* The present hit object is underneath the previous in a stack.
+2. Starts loop that continues until every `line` has been read and disected by `get_adjusted_hitobject`.
+3. Appends data mined from each line to designated arrays for future use.
+4. Return a row stack `timestamp_array` and `density_per_timestamp`.
 
 ### `get_adjusted_hitobject(line, coordinate_array, p)`
 Returns the following:
 
 * `ts`, which is the timestamp of the present hit object.
 
-* `coordinate`, which is the 2D array with the x and y coordinates of the present hit object. If the hit object is a slider, this function will return the end point, but for the multiplier functions, it will give the beginning point.
+* `coord`, which is the 2D array with the x and y coordinates of the present hit object. If the hit object is a slider, this function will return the end point, but for the multiplier functions, it will give the beginning point.
 
 * `angle`, which is the second raw value returned from `get_angle_multiplier`.
 
@@ -40,12 +36,12 @@ Returns the following:
 
 # Multiplier functions
 ### `get_distance_multiplier`
-Defines `distance` as the [Euclidean distance](https://en.wikipedia.org/wiki/Euclidean_distance) between `coordinate_array[p]` and `coordinate_array[p - 1]`, then returns the result of entering `distance` into [this formula](https://www.desmos.com/calculator/smxmzvasad).
+ of entering `distance` into [this formula](https://www.desmos.com/calculator/smxmzvasad).
 
 ### `get_angle_multiplier`
 Checks for and produces `resulting` on the following conditions:
 1. If `angle` is the opposite sign of `angle_array[p - 1]`, add the absolute values of both to produce `resulting`.
-2. If `angle` is the same sign of `angle_array[p - 1]`, `resulting` equals `angle`.
+2. If `angle` is the same sign of `angle_array[p - 1]`, `resulting` equals the absolute value of `angle`.
 
 _This is to ensure that a janky or zig-zaggy pattern is worth more density than a rounded or circular one. You know the zig-zag bursts on Rubik's Cube top diff? Imagine if those were a circular pattern; they would certainly be more readable._
 
@@ -55,3 +51,16 @@ Then enters `resulting` into [this formula](https://www.desmos.com/calculator/ug
 If the present hit object is a slider, takes the length from the hit object's `line` and enters it into [this formula](https://www.desmos.com/calculator/dl1o5rqfw8). This may be revised one day, but for now, length is insignificant and will always return a multiplier greater than 1.
 
 If the present hit object is a circle, return 1.
+
+# Helper functions
+
+### `get_distance`
+returns the [Euclidean distance](https://en.wikipedia.org/wiki/Euclidean_distance) between `coordinate_array[p]` and `coordinate_array[p - 1]`
+
+### `get_angle`
+Returns the [angle between the two vectors](https://www.geeksforgeeks.org/how-to-find-the-angle-between-two-vectors/) formed by the present hit object and two previous hit objects in respective order and uses the [orientation](https://www.geeksforgeeks.org/orientation-3-ordered-points/) to determine if the cursor is turning at a positive or negative angle, or returns `0` under any of the following conditions:
+* The two previous hit objects are not within the `ms` of the present hit object.
+* The present hit object is underneath the previous in a stack.
+
+### `get_orientation`
+Returns the orientation of a triangle formed by the connection of the present and two previous hit objects in the order in which they were hit.
