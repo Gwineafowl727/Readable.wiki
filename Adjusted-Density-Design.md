@@ -47,7 +47,7 @@ Checks for and produces `resulting` on the following conditions:
 
 _This is to ensure that a janky or zig-zaggy pattern is worth more density than a rounded or circular one. You know the zig-zag bursts on Rubik's Cube top diff? Imagine if those were a circular pattern; they would certainly be more readable._
 
-Then enters `resulting` into [this formula](https://www.desmos.com/calculator/ug1xywioa3) and returns both that and `angle`.
+Then returns the result of entering `resulting` into [this formula](https://www.desmos.com/calculator/ug1xywioa3).
 
 ### `get_length_factor`
 If the present hit object is a slider, takes the length from the hit object's `line` and enters it into [this formula](https://www.desmos.com/calculator/dl1o5rqfw8). This may be revised one day, but for now, length is insignificant and will always return a multiplier greater than 1.
