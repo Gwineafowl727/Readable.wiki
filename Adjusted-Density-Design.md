@@ -30,15 +30,15 @@ Returns the following:
 
 * `coord`, which is the 2D array with the x and y coordinates of the present hit object. If the hit object is a slider, this function will return the end point, but for the multiplier functions, it will give the beginning point.
 
-* `angle`, which is the second raw value returned from `get_angle_multiplier`.
+* `angle`, which is the second raw value returned from `get_angle_factor`.
 
-* `density`, which is the product of `distance_multiplier`, `angle_multiplier`, and `length_multiplier`. These values are returned from the next 3 functions on this page.
+* `density`, which is the product of `distance_factor`, `angle_factor`, `length_factor`, and `stack_factor`. These values are returned from the next group of functions on this page.
 
-# Multiplier functions
-### `get_distance_multiplier`
+# Factor functions
+### `get_distance_factor`
  of entering `distance` into [this formula](https://www.desmos.com/calculator/smxmzvasad).
 
-### `get_angle_multiplier`
+### `get_angle_factor`
 Checks for and produces `resulting` on the following conditions:
 1. If `angle` is the opposite sign of `angle_array[p - 1]`, add the absolute values of both to produce `resulting`.
 2. If `angle` is the same sign of `angle_array[p - 1]`, `resulting` equals the absolute value of `angle`.
@@ -47,10 +47,12 @@ _This is to ensure that a janky or zig-zaggy pattern is worth more density than 
 
 Then enters `resulting` into [this formula](https://www.desmos.com/calculator/ug1xywioa3) and returns both that and `angle`.
 
-### `get_length_multiplier`
+### `get_length_factor`
 If the present hit object is a slider, takes the length from the hit object's `line` and enters it into [this formula](https://www.desmos.com/calculator/dl1o5rqfw8). This may be revised one day, but for now, length is insignificant and will always return a multiplier greater than 1.
 
 If the present hit object is a circle, return 1.
+
+### `get_stack_factor`
 
 # Helper functions
 
