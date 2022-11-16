@@ -36,14 +36,14 @@ Returns the following:
 
 # Factor functions
 ### `get_distance_factor`
- Returns the result of entering `distance` into [this formula](https://www.desmos.com/calculator/smxmzvasad).
+ Returns the result of entering `distance` into [this formula](https://www.desmos.com/calculator/q53zdovpss).
 
 ### `get_acceleration_factor`
 
 ### `get_angle_factor`
 Checks for and produces `resulting` on the following conditions:
-1. If `angle` is the opposite sign of `angle_array[p - 1]`, add the absolute values of both to produce `resulting`.
-2. If `angle` is the same sign of `angle_array[p - 1]`, `resulting` equals the absolute value of `angle`.
+1. If `angle` is the opposite sign of `angle_array[p]`, add the absolute values of both to produce `resulting`.
+2. If `angle` is the same sign of `angle_array[p]`, `resulting` equals the absolute value of `angle`.
 
 _This is to ensure that a janky or zig-zaggy pattern is worth more density than a rounded or circular one. You know the zig-zag bursts on Rubik's Cube top diff? Imagine if those were a circular pattern; they would certainly be more readable._
 
