@@ -32,11 +32,13 @@ Returns the following:
 
 * `angle`, which is the second raw value returned from `get_angle_factor`.
 
-* `density`, which is the product of `distance_factor`, `angle_factor`, `length_factor`, and `stack_factor`. These values are returned from the next group of functions on this page.
+* `density`, which is the product of `distance_factor`, `acceleration_factor`, `angle_factor`, `length_factor`, and `stack_factor`. These values are returned from the next group of functions on this page.
 
 # Factor functions
 ### `get_distance_factor`
- of entering `distance` into [this formula](https://www.desmos.com/calculator/smxmzvasad).
+ Returns the result of entering `distance` into [this formula](https://www.desmos.com/calculator/smxmzvasad).
+
+### `get_acceleration_factor`
 
 ### `get_angle_factor`
 Checks for and produces `resulting` on the following conditions:
