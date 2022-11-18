@@ -19,11 +19,11 @@ Defined variables and arrays:
 
 Function steps:
 1. Scrolls down the `.osu` file, stopping once `line.startswith('[HitObjects]')` is true.
-2. Starts loop that continues until every `line` has been read and disected by `get_adjusted_hitobject`.
+2. Starts loop that continues until every `line` has been read and dissected by `get_adjusted_hitobject`.
 3. Appends data mined from each line to designated arrays for future use.
-4. Return a row stack `timestamp_array` and `density_per_timestamp`.
+4. Return a row stack of `timestamps` and `densities`.
 
-### `get_adjusted_hitobject(line, coordinate_array, p)`
+### `get_adjusted_hitobject(line, coordinates, p)`
 Returns the following:
 
 * `ts`, which is the timestamp of the present hit object.
@@ -32,14 +32,14 @@ Returns the following:
 
 * `angle`, which is the second raw value returned from `get_angle_factor`.
 
-* `density`, which is the product of `distance_factor`, `acceleration_factor`, `angle_factor`, `length_factor`, and `stack_factor`. These values are returned from the next group of functions on this page.
+* `density`, which is the product of `distance_factor`, `distance_diff_factor`, `angle_factor`, `length_factor`, and `stack_factor`. These values are returned from the next group of functions on this page.
 
 # Factor functions
 ### `get_distance_factor`
  Returns the result of entering `distance` into [this formula](https://www.desmos.com/calculator/q53zdovpss).
 
-### `get_acceleration_factor`
-Returns the result of entering `acceleration` into this formula.
+### `get_distance_diff_factor`
+If `distance_diff` is positive, returns the result of entering `distance_diff` into [this formula](https://www.desmos.com/calculator/zt0glrooej). Otherwise, return `1`.
 
 ### `get_angle_factor`
 Checks for and produces `resulting` on the following conditions:
@@ -56,14 +56,15 @@ If the present hit object is a slider, takes the length from the hit object's `l
 If the present hit object is a circle, return 1.
 
 ### `get_stack_factor`
+Returns the result of entering `stack` into [this formula](https://www.desmos.com/calculator/uuugxgudsk).
 
 # Helper functions
 
 ### `get_distance`
 returns the [Euclidean distance](https://en.wikipedia.org/wiki/Euclidean_distance) between `coordinate_array[p]` and `coordinate_array[p - 1]`.
 
-### `get_acceleration`
-Returns a fractional value of the present hit object's `distance` divided by `get_distance(coordinates[p], coordinates[p - 1])`.
+### `get_distance_diff`
+Returns a fractional value of the present hit object's `distance` minus `get_distance(coordinates[p], coordinates[p - 1])`.
 
 ### `get_angle`
 Returns the [angle between the two vectors](https://www.geeksforgeeks.org/how-to-find-the-angle-between-two-vectors/) formed by the present hit object and two previous hit objects in respective order and uses the [orientation](https://www.geeksforgeeks.org/orientation-3-ordered-points/) to determine if the cursor is turning at a positive or negative angle, or returns `0` under any of the following conditions:
@@ -74,6 +75,6 @@ Returns the [angle between the two vectors](https://www.geeksforgeeks.org/how-to
 Returns the orientation of a triangle formed by the connection of the present and two previous hit objects in the order in which they were hit.
 
 ### `get_stack_obscurity`
-Currently in development: Returns the fraction of `ms` (if any) in which the view of the present hit object has been obscured, or placed on the same coordinate, by any previous hit object within the `ms` timeframe of the map. If multiple previous hit objects obscure the view of the present one, only take the highest value.
+Currently in development: Returns the fraction of `ms` (if any) in which the view of the present hit object has been obscured, or placed on the same coordinate, by any previous hit object within the `ms` time frame. If multiple previous hit objects obscure the view of the present one, only take the highest value.
 
 _The need for this factor can best be illustrated by the map Bookmaker. Reading the alternating patterns is much more difficult due to the circles being directly behind other circles, since you are not seeing two distinct circle borders._
