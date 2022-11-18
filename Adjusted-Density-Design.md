@@ -60,7 +60,10 @@ If the present hit object is a circle, return 1.
 # Helper functions
 
 ### `get_distance`
-returns the [Euclidean distance](https://en.wikipedia.org/wiki/Euclidean_distance) between `coordinate_array[p]` and `coordinate_array[p - 1]`
+returns the [Euclidean distance](https://en.wikipedia.org/wiki/Euclidean_distance) between `coordinate_array[p]` and `coordinate_array[p - 1]`.
+
+### `get_acceleration`
+Returns a fractional value of the present hit object's `distance` divided by `get_distance(coordinates[p], coordinates[p - 1])`.
 
 ### `get_angle`
 Returns the [angle between the two vectors](https://www.geeksforgeeks.org/how-to-find-the-angle-between-two-vectors/) formed by the present hit object and two previous hit objects in respective order and uses the [orientation](https://www.geeksforgeeks.org/orientation-3-ordered-points/) to determine if the cursor is turning at a positive or negative angle, or returns `0` under any of the following conditions:
