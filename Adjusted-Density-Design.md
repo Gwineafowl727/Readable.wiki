@@ -39,6 +39,7 @@ Returns the following:
  Returns the result of entering `distance` into [this formula](https://www.desmos.com/calculator/q53zdovpss).
 
 ### `get_acceleration_factor`
+Returns the result of entering `acceleration` into this formula.
 
 ### `get_angle_factor`
 Checks for and produces `resulting` on the following conditions:
