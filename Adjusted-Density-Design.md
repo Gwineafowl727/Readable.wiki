@@ -70,6 +70,6 @@ Returns the [angle between the two vectors](https://www.geeksforgeeks.org/how-to
 Returns the orientation of a triangle formed by the connection of the present and two previous hit objects in the order in which they were hit.
 
 ### `get_stack_obscurity`
-Currently in development: Returns the percentage of time (if any) in which the view of the present hit object has been obscured, or placed on the same coordinate, by any previous hit object within the `ms` timeframe of the map. If multiple previous hit objects obscure the view of the present one, only take the highest percent.
+Currently in development: Returns the fraction of time (if any) in which the view of the present hit object has been obscured, or placed on the same coordinate, by any previous hit object within the `ms` timeframe of the map. If multiple previous hit objects obscure the view of the present one, only take the highest value.
 
 _The need for this factor can best be illustrated by the map Bookmaker. Reading the alternating patterns is much more difficult due to the circles being directly behind other circles, since you are not seeing two distinct circle borders._
