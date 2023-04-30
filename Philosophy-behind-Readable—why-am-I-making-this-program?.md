@@ -9,6 +9,8 @@ What isn’t accounted for by any metric is how hard it is to read these pattern
 
 As we can see, EZ mod exaggerates object density to a whole new level. The circles got bigger, and due to less mechanical skill being required, the star rating has fallen. But for the average individual, the map is harder. How can this be?
 
+![image](https://user-images.githubusercontent.com/98660733/235330083-d445e7df-25da-4add-aaea-029ffda692e8.png)
+
 Let’s think for a second about how the average player develops, using me as an example. I started from the very bottom: 2* maps. I first had to get used to reading circles and clicking to the beat, not too early and not too fast. I was improving on all fronts of the game: reading, aim, endurance, you name it. With so many modern maps being AR 9 or above, what is there to do besides push towards a better reaction time so that I can process those patterns quickly, not to mention play higher and higher star ratings?
 
 Eventually I had gotten fast enough at aiming and tapping to have been able to pass my first AR 10.3 map, and down the HDDT rabbit hole I went. At the time of writing, many of my highest pp plays are with HDDT. By putting these mods on 4* maps, I was essentially playing with quite low object densities at higher star ratings. That’s ok—I have the speed and the aim. But when I regress to some 6* 1-2 farm map, I can barely read the jumps. I have the physical capacity to hit these, but I can’t read these patterns. And forget EZ mod—that would be impossible.
