@@ -36,3 +36,32 @@ Circle 4's frame density:
 Df = D2^(sqrt((500-(1500-1001)/500)) + D3^(sqrt((500-(1500-1400)/500)) + D4
 ≈ D2^0.0447 + D3^0.8944 + D4
 ```
+
+# Raw Density
+
+Each hit object will be assigned a raw density, the foundation of what builds up frame density. It will be given by multiplying the factors that follow on this page together.
+
+### `distanceFactor`
+
+First take the Euclidean distance between the current hit object and the previous hit object (or end, if the previous hit object is a slider), then enter the result into this [equation](https://www.desmos.com/calculator/q53zdovpss).
+
+```
+EXAMPLE
+
+Circle 1: x=100, y=200
+Circle 2: x=400, y=600
+
+EuD = sqrt((400 - 100)^2 + (600 - 200)^2) = 500
+
+distanceFactor = (log(EuD/10) / 3) + 0.595
+= (log(500/10) / 3) + 0.595
+≈ 1.1613
+```
+### `deltaDistanceFactor`
+
+### `angleFactor`
+
+### `stackFactor`
+
+### `sliderFactor`
+
