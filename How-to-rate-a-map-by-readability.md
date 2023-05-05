@@ -59,7 +59,7 @@ distanceFactor = (log(EuD / 10) / 3) + 0.595
 ```
 ### `deltaDistanceFactor`
 
-Start by getting the difference between the Euclidean distance of the previous and 2nd previous hit objects and the Euclidean distance of the current and previous hit objects, and entering that difference into this [formula](https://www.desmos.com/calculator/clps06dhlj) if it's positive, or this [formula](https://www.desmos.com/calculator/ygm9dfdyuf).
+Start by getting the difference between the Euclidean distance of the previous and 2nd previous hit objects and the Euclidean distance of the current and previous hit objects, and entering that difference into this [formula](https://www.desmos.com/calculator/clps06dhlj) if it's positive, or this [formula](https://www.desmos.com/calculator/ygm9dfdyuf) if it's negative.
 
 ```
 EXAMPLE
@@ -78,6 +78,18 @@ deltaDistanceFactor = (log((difference + 170) / 10) / 3) + 0.595
 ```
 
 ### `angleFactor`
+
+Before attempting to find the angle, first find the orientation by finding if the points to see if the resulting "slope" bends in a `clockwise` or `counterclockwise` angle. If neither, then the points are one of two forms of collinearity: if they are aligned, but you must reverse cursor direction after the 2nd point, it is `collinear-reverse`. Or, if they are in a straight, always forward line, it is `collinear-straight`.
+
+If the orientation `clockwise` or `counterclockwise`, find the angle that is between the vectors formed by the current hit object, previous hit object/previous slider end if the slider exceeds [x] length, and 2nd previous hit object/previous slider end if the slider exceeds [x] length with a long process that I am going to spare writing here. If orientation == `clockwise`, switch the sign of the angle.
+
+Now, if the current angle value is the opposite sign of the previous angle, add the absolute values of the current angle and previous angle together and plug that result into this [formula](https://www.desmos.com/calculator/ug1xywioa3). Otherwise, plug the value of the current angle straight in.
+
+```
+EXAMPLE
+
+to be done when I feel like it tbh
+```
 
 ### `stackFactor`
 
