@@ -59,6 +59,8 @@ distanceFactor = (log(EuD/10) / 3) + 0.595
 ```
 ### `deltaDistanceFactor`
 
+
+
 ### `angleFactor`
 
 ### `stackFactor`
