@@ -53,13 +53,29 @@ Circle 2: x=400, y=600
 
 EuD = sqrt((400 - 100)^2 + (600 - 200)^2) = 500
 
-distanceFactor = (log(EuD/10) / 3) + 0.595
-= (log(500/10) / 3) + 0.595
+distanceFactor = (log(EuD / 10) / 3) + 0.595
+= (log(500 / 10) / 3) + 0.595
 ≈ 1.1613
 ```
 ### `deltaDistanceFactor`
 
+Start by getting the difference between the Euclidean distance of the previous and 2nd previous hit objects and the Euclidean distance of the current and previous hit objects, and entering that difference into this [formula](https://www.desmos.com/calculator/clps06dhlj) if it's positive, or this [formula](https://www.desmos.com/calculator/ygm9dfdyuf).
 
+```
+EXAMPLE
+
+Circle 1: x=100, y=200
+Circle 2: x=400, y=600
+Circle 3: x=10, y=10
+
+EuD1 = sqrt((400 - 100)^2 + (600 - 200)^2) = 500
+EuD2 = sqrt((10 - 400)^2 + (10 - 600)^2) ≈ 707.2482
+difference = 707.2482 - 500 = 207.2482
+
+deltaDistanceFactor = (log((difference + 170) / 10) / 3) + 0.595
+= (log((207.2482 + 170) / 10) / 3) + 0.595
+≈ 1.2427
+```
 
 ### `angleFactor`
 
