@@ -88,10 +88,19 @@ Now, if the current angle value is the opposite sign of the previous angle, add 
 ```
 EXAMPLE
 
-to be done when I feel like it tbh
+to be done when I feel like it tbh. i already have a decently implemented form of this
 ```
 
 ### `stackFactor`
+
+Accounts for how it's harder to read circles that are perfectly stacked on top of each other, which you would observe in the map Bookmaker.
+
+If there are any hit objects obscuring the view of the current hit object (or slider start), take the milliseconds `ms` of time for each object that obscures the current hit object. Select only the highest `ms` and ditch the others. Divide `ms` by the approach rate converted to milliseconds into one of the following formulas based on whether the current hit object is:
+* [a hit circle obscured by another hit circle](https://www.desmos.com/calculator/1to1m5rxqe)
+* [a hit circle obscured by a slider end](https://www.desmos.com/calculator/vxtecmnfka)
+* [a slider start obscured by another slider end](https://www.desmos.com/calculator/nldrcxzn4w)
+* [a slider start obscured by another slider start](https://www.desmos.com/calculator/v9bwdoyjrg)
+* [a slider start obscured by a hit circle](https://www.desmos.com/calculator/eljbwjy7bd)
 
 ### `sliderFactor`
 
