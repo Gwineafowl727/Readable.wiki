@@ -102,5 +102,11 @@ If there are any hit objects obscuring the view of the current hit object (or sl
 * [a slider start obscured by another slider start](https://www.desmos.com/calculator/v9bwdoyjrg)
 * [a slider start obscured by a hit circle](https://www.desmos.com/calculator/eljbwjy7bd)
 
+```
+EXAMPLE
+
+to be written when i feel like it
+```
+
 ### `sliderFactor`
 
