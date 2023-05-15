@@ -110,3 +110,4 @@ to be written when i feel like it
 
 ### `sliderFactor`
 
+this factor especially is gonna take forever to design...
