@@ -45,6 +45,9 @@ Each hit object will be assigned a raw density, the foundation of what builds up
 
 First take the Euclidean distance between the current hit object and the previous hit object (or end, if the previous hit object is a slider), then enter the result into this [equation](https://www.desmos.com/calculator/q53zdovpss).
 
+![image](https://github.com/Gwineafowl727/Readable/assets/98660733/570bc16f-8f77-45cb-9e95-3021b8d6399e)
+
+
 ```
 EXAMPLE
 
