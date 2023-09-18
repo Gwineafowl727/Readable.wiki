@@ -39,7 +39,13 @@ Df = D2^(sqrt((500-(1500-1001)/500)) + D3^(sqrt((500-(1500-1400)/500)) + D4
 
 # Raw Density
 
-Each hit object will be assigned a raw density, the foundation of what builds up frame density. It will be given by multiplying the factors that follow on this page together.
+Each hit object will be assigned a raw density, the foundation of what builds up frame density. It will be given by multiplying the following factors as such:
+
+```
+density of a circle = distance_factor * delta_distance_factor * angle_factor^(1/distance_factor) * stack_factor
+
+density of a slider = distance_factor * delta_distance_factor * angle_factor ^ (1/distance_factor) * stack_factor * [length_factor * box_factor ^ (length_factor)] ^ [(x^2) * (1/10)]
+```
 
 ### `distanceFactor`
 
