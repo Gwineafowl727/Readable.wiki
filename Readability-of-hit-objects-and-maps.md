@@ -44,10 +44,10 @@ Each hit object will be assigned a raw density, the foundation of what builds up
 ```
 density of a circle = distance_factor * delta_distance_factor * angle_factor^(1/distance_factor) * stack_factor
 
-density of a slider = distance_factor * delta_distance_factor * angle_factor ^ (1/distance_factor) * stack_factor * [length_factor * box_factor ^ (length_factor)] ^ [(x^2) * (1/10)]
+density of a slider = distance_factor * delta_distance_factor * angle_factor ^ (1/distance_factor) * stack_factor * [length_factor * box_factor ^ (length_factor)] ^ [(slides ^ 2) * (1/10)]
 ```
 
-### `distanceFactor`
+### `distance_factor`
 
 First take the Euclidean distance between the current hit object and the previous hit object (or end, if the previous hit object is a slider), then enter the result into this [equation](https://www.desmos.com/calculator/q53zdovpss).
 
@@ -62,11 +62,11 @@ Circle 2: x=400, y=600
 
 EuD = sqrt((400 - 100)^2 + (600 - 200)^2) = 500
 
-distanceFactor = (log(EuD / 10) / 3) + 0.595
+distance_factor = (log(EuD / 10) / 3) + 0.595
 = (log(500 / 10) / 3) + 0.595
 ≈ 1.1613
 ```
-### `deltaDistanceFactor`
+### `delta_distance_factor`
 
 Start by getting the difference between the Euclidean distance of the previous and 2nd previous hit objects and the Euclidean distance of the current and previous hit objects, and entering that difference into this [formula](https://www.desmos.com/calculator/clps06dhlj) if it's positive, or this [formula](https://www.desmos.com/calculator/ygm9dfdyuf) if it's negative.
 
@@ -81,12 +81,12 @@ EuD1 = sqrt((400 - 100)^2 + (600 - 200)^2) = 500
 EuD2 = sqrt((10 - 400)^2 + (10 - 600)^2) ≈ 707.2482
 difference = 707.2482 - 500 = 207.2482
 
-deltaDistanceFactor = (log((difference + 170) / 10) / 3) + 0.595
+delta_distance_factor = (log((difference + 170) / 10) / 3) + 0.595
 = (log((207.2482 + 170) / 10) / 3) + 0.595
 ≈ 1.2427
 ```
 
-### `angleFactor`
+### `angle_factor`
 
 Before attempting to find the angle, first find the orientation by finding if the points to see if the resulting "slope" bends in a `clockwise` or `counterclockwise` angle. If neither, then the points are one of two forms of collinearity: if they are aligned, but you must reverse cursor direction after the 2nd point, it is `collinear-reverse`. Or, if they are in a straight, always forward line, it is `collinear-straight`.
 
@@ -100,7 +100,7 @@ EXAMPLE
 to be done when I feel like it tbh. i already have a decently implemented form of this
 ```
 
-### `stackFactor`
+### `stack_factor`
 
 Accounts for how it's harder to read circles that are perfectly stacked on top of each other, which you would observe in the map Bookmaker.
 
@@ -117,6 +117,10 @@ EXAMPLE
 to be written when i feel like it
 ```
 
-### `sliderFactor`
+### `length_factor`
 
-this factor especially is gonna take forever to design...
+Applies for sliders of all lengths, and is what we get when plugging in the slider `length` value that appears in the map file into this formula.
+
+### `box_factor`
+
+Serves as a quick approximation of the "size" of the slider, no matter what the `length` value is. "Box" refers to the smallest possible rectangular box that can be drawn to "contain" the slider. This is done by piecing together the smallest x-coordinate with the smallest y-coordinate across all the coordinate pairs in the slider's curvepoints, start, and end, and doing the same thing with the largest x-coordinate and largest y-coordinate. Then we get the area of the box and plug it into this formula.
