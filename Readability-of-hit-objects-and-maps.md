@@ -22,6 +22,7 @@ Circle 1's frame density:
 
 Df = D1^(sqrt(500/500))
 = D1
+
 Circle 2's frame density:
 
 Df = D1^(sqrt((500-(1001-950)/500)) + D2
@@ -33,6 +34,7 @@ Df = D1^(sqrt((500-(1400-950)/500)) + D2^(sqrt((500-(1400-1001)/500)) + D3
 ≈ D1^0.3162 + D2^0.4494 + D3
 
 Circle 4's frame density:
+
 Df = D2^(sqrt((500-(1500-1001)/500)) + D3^(sqrt((500-(1500-1400)/500)) + D4
 ≈ D2^0.0447 + D3^0.8944 + D4
 ```
