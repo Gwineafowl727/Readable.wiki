@@ -8,8 +8,14 @@ RR = \sum_{f=1}^n  d_f(0.95) ^{f-1} = d_1(1) + d_2(0.95) + d_3(0.9025)\dots
 
 # Frame Density
 
-Each hit object will be assigned a frame density. Because each raw density will only be determined by the presence of a hit object's two predecessors, frame density exists to account for all of the hit objects on the screen. Frame density will be composed by a weighting system that favors raw densities of hit object that are closer in time to the current hit object.
+Each hit object will be assigned a frame density. Each raw density will be determined by only up to 2 predecessor hit objects, so frame density exists to account for all of the hit objects on the screen in a fair way. Frame density will be composed by a weighting system that favors raw densities of hit object that are closer in time to the current hit object.
 ```
+Expression that gets added if the raw density D is greater than 1:
+D^(sqrt((map_ms - (current_ms - previous_ms)) / map_ms))
+
+Expression that gets added if the raw density D is less than or equal to 1:
+D * (sqrt((map_ms - (current_ms - previous_ms)) / map_ms))
+
 Example:
 
 AR: equivalent to 500 ms
@@ -57,16 +63,17 @@ First take the Euclidean distance between the current hit object and the previou
 
 
 ```
+distance_factor = (log(EuD / 10) / 3) + 0.595
+
 EXAMPLE
 
-Circle 1: x=100, y=200
-Circle 2: x=400, y=600
+Circle 1: x=100, y=150
+Circle 2: x=400, y=380
 
-EuD = sqrt((400 - 100)^2 + (600 - 200)^2) = 500
+EuD = sqrt((400 - 100)^2 + (380 - 150)^2) ≈ 378.02
 
-distance_factor = (log(EuD / 10) / 3) + 0.595
-= (log(500 / 10) / 3) + 0.595
-≈ 1.1613
+distance_factor ≈ (log(378.02 / 10) / 3) + 0.595
+≈ 1.6954
 ```
 ### `delta_distance_factor`
 
