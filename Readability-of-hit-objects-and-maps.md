@@ -8,7 +8,7 @@ RR = \sum_{f=1}^n  d_f(0.95) ^{f-1} = d_1(1) + d_2(0.95) + d_3(0.9025)\dots
 
 # Frame Density
 
-Each hit object will be assigned a frame density. Each raw density will be determined by only up to 2 predecessor hit objects, so frame density exists to account for all of the hit objects on the screen in a fair way. Frame density will be composed by a weighting system that favors raw densities of hit object that are closer in time to the current hit object.
+Each hit object will be assigned a frame density. Each raw density will be determined by only up to the relevant predecessor hit objects, so frame density exists to account for all of the hit objects on the screen in a fair way. Frame density will be composed by a weighting system that favors raw densities of hit object that are closer in time to the current hit object.
 ```
 Expression that gets added if the raw density D is greater than 1:
 D^(sqrt((map_ms - (current_ms - previous_ms)) / map_ms))
@@ -47,7 +47,7 @@ Df = D2^(sqrt((500-(1500-1001)/500)) + D3^(sqrt((500-(1500-1400)/500)) + D4
 
 # Raw Density
 
-
+The raw density of one hit object will be calculated with the following factors.
 
 ```
 density of a circle = distance_factor * delta_distance_factor * angle_factor^(1/distance_factor) * stack_factor
@@ -57,7 +57,7 @@ density of a slider = distance_factor * delta_distance_factor * angle_factor ^ (
 
 ### `distance_factor`
 
-Applies whenever the present hit object has begun to fade in before the previous hit object is finished. Uses the Euclidean distance between the current hit object and the previous hit object (or end, if the previous hit object is a slider) as shown.
+Applies whenever the current hit object has begun to fade in before the previous hit object is finished. Uses the Euclidean distance between the current hit object and the previous hit object (or end, if the previous hit object is a slider) as shown.
 
 ![image](https://github.com/Gwineafowl727/Readable/assets/98660733/570bc16f-8f77-45cb-9e95-3021b8d6399e)
 
@@ -77,7 +77,7 @@ distance_factor ≈ (log(378.02 / 10) / 3) + 0.595
 ```
 ### `delta_distance_factor`
 
-Applies whenever the present hit object has begun to fade in before the 2nd previous hit object is finished. Uses the difference between the present and previous Euclidean distances as shown.
+Applies whenever the current hit object has begun to fade in before the 2nd previous hit object is finished. Uses the difference between the current and previous Euclidean distances as shown.
 ![image](https://github.com/Gwineafowl727/Readable/assets/98660733/557cc5ef-bf2d-460a-b391-5fe1ad21991b)
 ![image](https://github.com/Gwineafowl727/Readable/assets/98660733/ccda3cd2-1615-4509-b9d4-9d51261491e2)
 
@@ -103,17 +103,26 @@ delta_distance_factor ≈ (log((159.57 + 170) / 10) / 3) + 0.595
 ```
 
 ### `angle_factor`
+![image](https://github.com/Gwineafowl727/Readable/assets/98660733/aad22f2f-8beb-4942-8460-cb51d6533129)
+
 
 Before attempting to find the angle, first find the orientation by finding if the points to see if the resulting "slope" bends in a `clockwise` or `counterclockwise` angle. If neither, then the points are one of two forms of collinearity: if they are aligned, but you must reverse cursor direction after the 2nd point, it is `collinear-reverse`. Or, if they are in a straight, always forward line, it is `collinear-straight`.
 
-If the orientation `clockwise` or `counterclockwise`, find the angle that is between the vectors formed by the current hit object, previous hit object/previous slider end if the slider exceeds [x] length, and 2nd previous hit object/previous slider end if the slider exceeds [x] length with a long process that I am going to spare writing here. If orientation == `clockwise`, switch the sign of the angle.
-
-Now, if the current angle value is the opposite sign of the previous angle, add the absolute values of the current angle and previous angle together and plug that result into this [formula](https://www.desmos.com/calculator/ug1xywioa3). Otherwise, plug the value of the current angle straight in.
+If the orientation `clockwise` or `counterclockwise`, find the angle that is between the vectors formed by the current hit object and 2 previous hit objects as applicable, then subtract that angle from pi radians to get the angle in which the player changes direction (this is what gets used in calculating the factor). If orientation == `clockwise`, switch the sign of the angle. This positive or negative value gets stored for the next iteration
+![image](https://github.com/Gwineafowl727/Readable/assets/98660733/5e24293a-e4d0-46ac-9097-559dbf800e49)
+![image](https://github.com/Gwineafowl727/Readable/assets/98660733/773a101d-c858-4581-be2c-2833f731a5e3)
+![image](https://github.com/Gwineafowl727/Readable/assets/98660733/77ac2bf3-9804-48b2-8a2b-2dc6a0bdf855)
+![image](https://github.com/Gwineafowl727/Readable/assets/98660733/5c1fb9af-d587-4fc0-b9d4-50cd607097d0)
 
 ```
-EXAMPLE
+(When the current angle's sign is opposite to the previous)
+resulting = abs(current_angle) + abs(previous_angle)
 
-to be done when I feel like it tbh. i already have a decently implemented form of this
+(When the current angle's sign is the same as the previous, or the 3rd previous hit object is out of the current's timeframe)
+resulting = abs(current_angle)
+
+angle_factor = (sin(resulting / 485.5))^0.34 + 1
+
 ```
 
 ### `stack_factor`
@@ -139,4 +148,6 @@ Applies for sliders of all lengths, and is what we get when plugging in the slid
 
 ### `box_factor`
 
-Serves as a quick approximation of the "size" of the slider, no matter what the `length` value is. "Box" refers to the smallest possible rectangular box that can be drawn to "contain" the slider. This is done by piecing together the smallest x-coordinate with the smallest y-coordinate across all the coordinate pairs in the slider's curvepoints, start, and end, and doing the same thing with the largest x-coordinate and largest y-coordinate. Then we get the area of the box and plug it into this formula.
+Serves as a quick approximation of the "size" of the slider, no matter what the `length` value is. "Box" refers to the smallest possible rectangular box that can be drawn to "contain" the slider. This is done by piecing together the smallest x-coordinate with the smallest y-coordinate across all the coordinate pairs in the slider's curvepoints, start, and end, and doing the same thing with the largest x-coordinate and largest y-coordinate. Pythagorean theorem is used to get the length of the box's diagonal.
+![image](https://github.com/Gwineafowl727/Readable/assets/98660733/be465a80-4645-481a-a8d0-f2ab9f37e6ef)
+
