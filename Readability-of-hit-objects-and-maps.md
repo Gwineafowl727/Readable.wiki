@@ -47,7 +47,7 @@ Df = D2^(sqrt((500-(1500-1001)/500)) + D3^(sqrt((500-(1500-1400)/500)) + D4
 
 # Raw Density
 
-Each hit object will be assigned a raw density, the foundation of what builds up frame density. It will be given by multiplying the following factors as such:
+
 
 ```
 density of a circle = distance_factor * delta_distance_factor * angle_factor^(1/distance_factor) * stack_factor
@@ -57,7 +57,7 @@ density of a slider = distance_factor * delta_distance_factor * angle_factor ^ (
 
 ### `distance_factor`
 
-First take the Euclidean distance between the current hit object and the previous hit object (or end, if the previous hit object is a slider), then enter the result into this [equation](https://www.desmos.com/calculator/q53zdovpss).
+Applies whenever the present hit object has begun to fade in before the previous hit object is finished. Uses the Euclidean distance between the current hit object and the previous hit object (or end, if the previous hit object is a slider) as shown.
 
 ![image](https://github.com/Gwineafowl727/Readable/assets/98660733/570bc16f-8f77-45cb-9e95-3021b8d6399e)
 
@@ -73,26 +73,33 @@ Circle 2: x=400, y=380
 EuD = sqrt((400 - 100)^2 + (380 - 150)^2) ≈ 378.02
 
 distance_factor ≈ (log(378.02 / 10) / 3) + 0.595
-≈ 1.6954
+≈ 1.1210
 ```
 ### `delta_distance_factor`
 
-Start by getting the difference between the Euclidean distance of the previous and 2nd previous hit objects and the Euclidean distance of the current and previous hit objects, and entering that difference into this [formula](https://www.desmos.com/calculator/clps06dhlj) if it's positive, or this [formula](https://www.desmos.com/calculator/ygm9dfdyuf) if it's negative.
+Applies whenever the present hit object has begun to fade in before the 2nd previous hit object is finished. Uses the difference between the present and previous Euclidean distances as shown.
+![image](https://github.com/Gwineafowl727/Readable/assets/98660733/557cc5ef-bf2d-460a-b391-5fe1ad21991b)
+![image](https://github.com/Gwineafowl727/Readable/assets/98660733/ccda3cd2-1615-4509-b9d4-9d51261491e2)
 
 ```
+(When difference is positive)
+delta_distance_factor = (log((difference + 170) / 10) / 3) + 0.595
+
+(When difference is negative)
+delta_distance_factor = (log((abs(difference) + 340) / 10) / 3) + 0.595
+
 EXAMPLE
 
-Circle 1: x=100, y=200
-Circle 2: x=400, y=600
+Circle 1: x=100, y=150
+Circle 2: x=400, y=380
 Circle 3: x=10, y=10
 
-EuD1 = sqrt((400 - 100)^2 + (600 - 200)^2) = 500
-EuD2 = sqrt((10 - 400)^2 + (10 - 600)^2) ≈ 707.2482
-difference = 707.2482 - 500 = 207.2482
+EuD1 = sqrt((400 - 100)^2 + (380 - 150)^2) ≈ 378.02
+EuD2 = sqrt((10 - 400)^2 + (10 - 380)^2) ≈ 537.59
+difference ≈ 537.59 - 378.02 = 159.57
 
-delta_distance_factor = (log((difference + 170) / 10) / 3) + 0.595
-= (log((207.2482 + 170) / 10) / 3) + 0.595
-≈ 1.2427
+delta_distance_factor ≈ (log((159.57 + 170) / 10) / 3) + 0.595
+≈ 1.1010
 ```
 
 ### `angle_factor`
