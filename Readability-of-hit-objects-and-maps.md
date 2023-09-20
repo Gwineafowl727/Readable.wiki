@@ -128,19 +128,27 @@ angle_factor = (sin(resulting / 485.5))^0.34 + 1
 ### `stack_factor`
 
 Has to do with when a hit object is harder to read because it is obscured by another hit object being placed or rendered directly on top. `stack_factor` accounts for the following scenarios:
+
 * A circle or slider start is obscured by the previous circle or slider start placed directly on top; it does not render in a more readable way because the mapper turned stack leniency all the way down.
 * Regardless of stack leniency, a circle or slider start is obscured by any circle or slider start that isn't part of the same stack. If there are multiple instances of this for the current hit object, consider only the obscuring hit object with the closest timestamp to the current.
 * A slider is obscured by a completely identical slider being placed on top. If there are multiple instances of this for the current hit slider, consider only the obscuring slider with the closest timestamp to the current.
 
 If there are any hit objects obscuring the view of the current hit object (or slider start), take the milliseconds `ms` of time for each object that obscures the current hit object. Select only the highest `ms` and ditch the others. Divide `ms` by the approach rate converted to milliseconds into one of the following formulas based on whether the current hit object is:
 * [a hit circle obscured by another hit circle or slider start](https://www.desmos.com/calculator/1to1m5rxqe)
-* [a hit circle obscured by a slider end](https://www.desmos.com/calculator/vxtecmnfka)
-* [a slider start obscured by another slider end](https://www.desmos.com/calculator/nldrcxzn4w)
 * [a slider start obscured by another slider start](https://www.desmos.com/calculator/v9bwdoyjrg)
 * [a slider start obscured by a hit circle](https://www.desmos.com/calculator/eljbwjy7bd)
 
 ```
 EXAMPLE
+(a circle obscured by another circle or slider start)
+
+(a slider start obscured by another slider start)
+
+(a slider start obscured by a hit circle)
+
+(entire slider obscured by an identical slider)
+
+
 
 to be written when i feel like it
 ```
