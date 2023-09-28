@@ -50,9 +50,9 @@ Df = D2^(sqrt((500-(1500-1001)/500)) + D3^(sqrt((500-(1500-1400)/500)) + D4
 The raw density of one hit object will be calculated with the following factors.
 
 ```
-density of a circle = distance_factor * delta_distance_factor * angle_factor^(1/distance_factor) * stack_factor
+density of a circle = distance_factor * delta_distance_factor * angle_factor^(1/distance_factor) * obscurity_factor
 
-density of a slider = distance_factor * delta_distance_factor * angle_factor ^ (1/distance_factor) * stack_factor * [length_factor * box_factor ^ (length_factor)] ^ [(slides ^ 2) * (1/10)]
+density of a slider = distance_factor * delta_distance_factor * angle_factor ^ (1/distance_factor) * obscurity_factor * [length_factor * box_factor ^ (length_factor)] ^ [(slides ^ 2) * (1/10)]
 ```
 
 ### `distance_factor`
@@ -125,9 +125,9 @@ angle_factor = (sin(resulting / 485.5))^0.34 + 1
 
 ```
 
-### `stack_factor`
+### `obscurity_factor`
 
-Has to do with when a hit object is harder to read because it is obscured by another hit object being placed or rendered directly on top. `stack_factor` accounts for the following scenarios:
+Has to do with when a hit object is harder to read because it is obscured by another hit object being placed or rendered directly on top. `obscurity_factor` accounts for the following scenarios:
 
 * A circle or slider start is obscured by the previous circle or slider start placed directly on top; it does not render in a more readable way because the mapper turned stack leniency all the way down.
 * Regardless of stack leniency, a circle or slider start is obscured by any circle or slider start that isn't part of the same stack. If there are multiple instances of this for the current hit object, consider only the obscuring hit object with the closest timestamp to the current.
