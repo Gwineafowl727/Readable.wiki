@@ -52,7 +52,7 @@ The raw density of one hit object will be calculated with the following factors.
 ```
 density of a circle = distance_factor * delta_distance_factor * angle_factor^(1/distance_factor) * obscurity_factor
 
-density of a slider = distance_factor * delta_distance_factor * angle_factor ^ (1/distance_factor) * obscurity_factor * [length_factor * box_factor ^ (length_factor)] ^ [(slides ^ 2) * (1/10)]
+density of a slider = distance_factor * delta_distance_factor * angle_factor ^ (1/distance_factor) * obscurity_factor * [length_factor * box_factor ^ (length_factor)] ^ [(slides ^ 2) * 0.1]
 ```
 
 ### `distance_factor`
