@@ -18,7 +18,7 @@ Eventually I had gotten fast enough at aiming and tapping to have been able to p
 
 ## How Readable can help with practicing EZ
 
-This software is very barebones right now because I am new to coding. In fact, I would be very surprised if the current version could actually be used efficiently by someone to improve. The idea is that a player could improve their reading by being able to track the readability rating of maps, letting them work their way up incrementally. Sure, you could just go into your jump map collection, sort by difficulty, and toggle on EZ, but as we know, this isn't a 100% accurate rating of how hard the map will be to read. Readable exists to offer a better rating.
+This software is very barebones right now because I am new to coding. In fact, I would be very surprised if the current version could actually be used efficiently by someone to improve. The idea is that a player could improve their reading by being able to track the readability rating of maps, letting them work their way up incrementally. Sure, you could just go into your jump map collection, sort by difficulty, and toggle on EZ, but as we know, this isn't a 100% accurate rating of how hard the map will be to read. You'd also be playing maps that aren't as challenging mechanically, and it may be fun to challenge yourself with a variety of star ratings at your level of reading. 
 
 Possible future plans for Readable include:
 * A more accurate algorithm for calculating readability rating
